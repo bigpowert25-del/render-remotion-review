@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remotion 复盘视频"
+  short_description: "把结构化日报、周报或项目复盘数据渲染成可验证的竖屏视频"
+  default_prompt: "Use $render-remotion-review to turn this evidence-backed review into a rendered vertical video."

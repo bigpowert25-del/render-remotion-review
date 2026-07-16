@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: skill/render-remotion-review/assets/starter/package-lock.json
+      - name: Validate scripts and sample data
+        run: |
+          node --check skill/render-remotion-review/scripts/scaffold.mjs
+          node --check skill/render-remotion-review/scripts/validate-review-data.mjs
+          node skill/render-remotion-review/scripts/validate-review-data.mjs skill/render-remotion-review/assets/starter/review-data.json
+          ! grep -R '/Users/' skill/render-remotion-review
+          ! grep -R '\[TODO' skill/render-remotion-review
+      - name: Install and audit pinned dependencies
+        working-directory: skill/render-remotion-review/assets/starter
+        run: |
+          npm ci
+          npm audit --omit=dev

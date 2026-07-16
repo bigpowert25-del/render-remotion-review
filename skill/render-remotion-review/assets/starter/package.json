@@ -1,0 +1,18 @@
+{
+  "name": "remotion-review-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:data": "node ./scripts/validate-review-data.mjs review-data.json",
+    "studio": "remotion studio remotion/index.jsx",
+    "still": "remotion still remotion/index.jsx DailyReview out/review-cover.png --frame=420",
+    "render": "remotion render remotion/index.jsx DailyReview out/review.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.489",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.489"
+  }
+}
